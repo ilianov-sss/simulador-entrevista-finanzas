@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InterviewStudio AI - Administración Bancaria y Financiera</title>
+<style>
+  :root {
+    --primary: #0f294a;
+    --primary-light: #1e467a;
+    --accent: #00a88f;
+    --accent-hover: #008a75;
+    --bg: #f4f7fa;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --danger: #dc2626;
+    --warning: #d97706;
+    --success: #16a34a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 40px; }
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: white; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+  header h1 { font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  .badge { background: rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; }
+  .container { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+  .card {
+    background: var(--card); border-radius: 12px; padding: 24px; margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(15, 41, 74, 0.06); border: 1px solid var(--border);
+  }
+  h2 { font-size: 1.15rem; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid var(--bg); padding-bottom: 8px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--primary); }
+  input[type="text"], select, textarea {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+    font-size: 0.95rem; transition: border-color 0.2s; background: #fff;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 110px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 20px; border: none; border-radius: 8px; font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-primary { background: var(--accent); color: white; }
+  .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+  .btn-secondary { background: var(--primary); color: white; }
+  .btn-secondary:hover:not(:disabled) { background: var(--primary-light); }
+  .btn-danger { background: var(--danger); color: white; }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .hidden { display: none !important; }
+
+  /* Stepper */
+  .stepper { display: flex; gap: 8px; margin-bottom: 20px; }
+  .step-pill {
+    flex: 1; text-align: center; padding: 8px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    background: #e2e8f0; color: var(--muted);
+  }
+  .step-pill.active { background: var(--primary); color: white; }
+  .step-pill.done { background: var(--accent); color: white; }
+
+  /* Interview Stage */
+  .stage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 768px) { .stage-grid { grid-template-columns: 1fr; } }
+  .avatar-box {
+    background: linear-gradient(180deg, #0f294a 0%, #163a66 100%); border-radius: 12px;
+    padding: 16px; text-align: center; color: white; position: relative;
+  }
+  .voice-selector-wrap {
+    margin-top: 10px; display: flex; gap: 6px; align-items: center; justify-content: center; flex-wrap: wrap;
+  }
+  .voice-select {
+    background: rgba(255,255,255,0.12); color: white; border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 6px; padding: 5px 8px; font-size: 0.78rem; max-width: 210px;
+  }
+  .voice-select option { background: #0f294a; color: white; }
+  .video-box {
+    background: #0f172a; border-radius: 12px; overflow: hidden; position: relative; aspect-ratio: 16/10;
+  }
+  video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+  .rec-badge {
+    position: absolute; top: 12px; left: 12px; background: rgba(220,38,38,0.9); color: white;
+    padding: 4px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; display: flex; align-items: center; gap: 6px;
+  }
+  .rec-dot { width: 8px; height: 8px; background: white; border-radius: 50%; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  .question-banner {
+    background: #eff6ff; border-left: 4px solid var(--primary); padding: 14px 16px;
+    border-radius: 0 8px 8px 0; margin: 16px 0;
+  }
+  .question-meta { font-size: 0.8rem; font-weight: 700; color: var(--accent-hover); text-transform: uppercase; letter-spacing: 0.5px; }
+  .question-text { font-size: 1.08rem; font-weight: 600; color: var(--primary); margin-top: 4px; }
+  .transcript-box {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 12px;
+    min-height: 75px; font-size: 0.9rem; color: var(--text); margin-top: 12px;
+  }
+  .controls-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center; }
+  .timer { font-family: monospace; font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-left: auto; }
+
+  /* Progress & Results */
+  .progress-wrap { width: 100%; background: #e2e8f0; border-radius: 99px; height: 12px; overflow: hidden; margin: 12px 0; }
+  .progress-bar { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s; }
+  .score-box { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .metric-card {
+    flex: 1; min-width: 140px; background: #f8fafc; border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px; text-align: center;
+  }
+  .metric-val { font-size: 1.6rem; font-weight: 800; color: var(--primary); }
+  .metric-lbl { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+  .q-review { border-bottom: 1px solid var(--border); padding: 12px 0; }
+  .q-review:last-child { border-bottom: none; }
+  .pill-tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; background: #e0f2fe; color: #0369a1; margin-right: 6px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🏦 InterviewStudio AI <span class="badge">Administración Bancaria y Financiera</span></h1>
+  <div id="connStatus" class="badge">Modo: Conectando...</div>
+</header>
+
+<div class="container">
+  <div class="stepper">
+    <div id="st1" class="step-pill active">1. Perfil y Postulación</div>
+    <div id="st2" class="step-pill">2. Entrevista Simulada</div>
+    <div id="st3" class="step-pill">3. Evaluación y Envío</div>
+  </div>
+
+  <!-- STEP 1: CANDIDATE & APPLICATION -->
+  <div id="secStep1" class="card">
+    <h2>Datos del Postulante y Puesto Objetivo</h2>
+    <div class="grid-2" style="margin-bottom: 14px;">
+      <div>
+        <label for="courseName">Curso / Taller Académico</label>
+        <input type="text" id="courseName" value="Administración Bancaria y Financiera - Taller de Empleabilidad">
+      </div>
+      <div>
+        <label for="targetRole">Puesto Financiero al que Postula</label>
+        <select id="targetRole">
+          <option value="Asesor de Servicios Financieros / Plataforma">Asesor de Servicios Financieros / Plataforma</option>
+          <option value="Analista de Créditos y Riesgos">Analista de Créditos y Riesgos</option>
+          <option value="Ejecutivo de Banca Negocios / Pyme">Ejecutivo de Banca Negocios / Pyme</option>
+          <option value="Asistente de Tesorería y Finanzas Corporativas">Asistente de Tesorería y Finanzas Corporativas</option>
+          <option value="Analista de Operaciones Bancarias y Cumplimiento (PLAFT)">Analista de Operaciones Bancarias y Cumplimiento (PLAFT)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 14px;">
+      <div>
+        <label for="studentName">Apellidos y Nombres Completos *</label>
+        <input type="text" id="studentName" placeholder="Ej. Quispe Mamani, Carlos Alberto" required>
+      </div>
+      <div>
+        <label for="studentId">Código de Estudiante / DNI *</label>
+        <input type="text" id="studentId" placeholder="Ej. 2023104589" required>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 16px;">
+      <div>
+        <label for="cvText">Resumen de CV (Experiencia, logros cuantificables y herramientas: Excel, SAP, SQL, etc.) *</label>
+        <textarea id="cvText" placeholder="Pega aquí tu perfil profesional, prácticas preprofesionales, logros en ventas/análisis, manejo de Excel financiero, normativa SBS..."></textarea>
+      </div>
+      <div>
+        <label for="coverLetter">Carta de Presentación (Motivación para el sector bancario/financiero) *</label>
+        <textarea id="coverLetter" placeholder="Redacta brevemente por qué deseas integrarte a la entidad financiera y qué valor aportas al puesto..."></textarea>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: flex-end;">
+      <button class="btn btn-primary" onclick="startInterviewSetup()">Iniciar Entrevista con Cámara y Micrófono ➔</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: INTERVIEW STAGE -->
+  <div id="secStep2" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <h2 style="border:none; margin:0; padding:0;">Sala de Evaluación Bancaria</h2>
+      <span id="qCounter" class="badge" style="background:var(--primary); color:white;">Pregunta 1 de 6</span>
+    </div>
+
+    <div class="question-banner">
+      <div class="question-meta" id="qCompetency">Competencia: Orientación Comercial y Ética</div>
+      <div class="question-text" id="qPrompt">Cargando pregunta...</div>
+    </div>
+
+    <div class="stage-grid">
+      <!-- Animated Recruiter Avatar -->
+      <div class="avatar-box">
+        <svg id="avatarSvg" viewBox="0 0 220 190" width="100%" height="185">
+          <defs>
+            <linearGradient id="suitGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1e293b"/>
+              <stop offset="100%" stop-color="#0f172a"/>
+            </linearGradient>
+          </defs>
+          <!-- Shoulders & Suit -->
+          <path d="M35,190 C35,142 70,132 110,132 C150,132 185,142 185,190 Z" fill="url(#suitGrad)"/>
+          <!-- Shirt & Tie -->
+          <polygon points="95,132 125,132 110,175" fill="#ffffff"/>
+          <polygon points="106,136 114,136 116,178 110,186 104,178" fill="#00a88f"/>
+          <!-- Neck -->
+          <rect x="98" y="108" width="24" height="28" rx="8" fill="#e2a782"/>
+          <!-- Head -->
+          <rect x="74" y="34" width="72" height="84" rx="34" fill="#f1ba96"/>
+          <!-- Hair -->
+          <path d="M72,66 C70,30 92,20 112,20 C134,20 150,32 148,66 C145,46 132,38 110,38 C88,38 75,46 72,66 Z" fill="#1e293b"/>
+          <!-- Eyes -->
+          <g id="eyesGroup">
+            <ellipse cx="94" cy="72" rx="5" ry="4" fill="#1e293b"/>
+            <ellipse cx="126" cy="72" rx="5" ry="4" fill="#1e293b"/>
+            <circle cx="95.5" cy="70.8" r="1.4" fill="#fff"/>
+            <circle cx="127.5" cy="70.8" r="1.4" fill="#fff"/>
+          </g>
+          <!-- Eyebrows -->
+          <path d="M86,63 Q94,60 102,63" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M118,63 Q126,60 134,63" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Nose -->
+          <path d="M110,73 L107,87 L113,87" stroke="#c98a63" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Mouth -->
+          <path id="avatarMouth" d="M98,99 Q110,103 122,99" stroke="#991b1b" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div style="font-size:0.85rem; font-weight:600; margin-top:4px;">Lic. Valeria Mendoza</div>
+        <div style="font-size:0.75rem; color:#94a3b8;">Gerente de Selección - Banca & Finanzas</div>
+        <div class="voice-selector-wrap">
+          <select id="voiceSelect" class="voice-select" title="Seleccionar voz natural"></select>
+          <button class="btn btn-outline" style="color:white; border-color:rgba(255,255,255,0.3); padding:5px 10px; font-size:0.78rem;" onclick="speakQuestion()">🔊 Repetir</button>
+        </div>
+      </div>
+
+      <!-- Candidate Webcam -->
+      <div>
+        <div class="video-box">
+          <video id="previewVideo" autoplay muted playsinline></video>
+          <div id="recIndicator" class="rec-badge hidden"><span class="rec-dot"></span> GRABANDO</div>
+        </div>
+        <div class="transcript-box">
+          <strong style="font-size:0.78rem; color:var(--muted);">TRANSCRIPCIÓN EN VIVO (ESPAÑOL):</strong>
+          <div id="liveTranscript" style="margin-top:4px; font-style:italic; color:#334155;">Presiona "Grabar Respuesta" y responde aplicando la metodología STAR...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <button id="btnRecord" class="btn btn-danger" onclick="toggleRecording()">● Grabar Respuesta</button>
+      <button id="btnNext" class="btn btn-secondary" onclick="nextQuestion()" disabled>Siguiente Pregunta ➔</button>
+      <span id="recTimer" class="timer">00:00 / 01:30</span>
+    </div>
+  </div>
+
+  <!-- STEP 3: FEEDBACK & SEQUENTIAL UPLOAD -->
+  <div id="secStep3" class="card hidden">
+    <h2>Resultados Preliminares y Envío al Docente</h2>
+    <div class="score-box">
+      <div class="metric-card">
+        <div class="metric-val" id="resOverall">0%</div>
+        <div class="metric-lbl">Puntaje Global</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val" id="resCv">0%</div>
+        <div class="metric-lbl">CV y Carta</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val" id="resInterview">0%</div>
+        <div class="metric-lbl">Entrevista (STAR & Léxico)</div>
+      </div>
+    </div>
+
+    <div id="uploadPanel" style="background:#f0fdf4; border:1px solid #bbf7d0; padding:16px; border-radius:10px; margin-bottom:18px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <strong style="color:var(--primary);">Listo para enviar evidencias en video y reporte</strong>
+          <div id="uploadStatusText" style="font-size:0.85rem; color:var(--muted);">Los videos se subirán uno por uno para evitar saturación en móvil o PC.</div>
+        </div>
+        <button id="btnSubmitAll" class="btn btn-primary" onclick="submitSequential()">📤 Enviar Todo al Instructor</button>
+      </div>
+      <div id="progressContainer" class="hidden">
+        <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
+        <div id="progressDetail" style="font-size:0.8rem; font-weight:600; color:var(--primary);">Preparando archivos...</div>
+      </div>
+    </div>
+
+    <div id="reviewList"></div>
+  </div>
+</div>
+
+<script>
+  // 1. PREGUNTAS ESPECIALIZADAS EN ADMINISTRACIÓN BANCARIA Y FINANCIERA
+  const QUESTIONS = [
+    {
+      competency: "Presentación Ejecutiva y Perfil Financiero",
+      text: "Cuéntame brevemente sobre tu formación en Administración Bancaria y Financiera, qué herramientas cuantitativas dominas y por qué te interesa desarrollar tu línea de carrera en nuestra entidad financiera.",
+      keywords: ["finanzas", "banca", "excel", "análisis", "cliente", "riesgo", "metas", "servicio", "indicadores", "crédito"]
+    },
+    {
+      competency: "Gestión Comercial y Colocación de Productos",
+      text: "En banca comercial trabajamos bajo metas exigentes de colocación de créditos, tarjetas o seguros. Describe una situación en la que tuviste que persuadir a un cliente o cumplir un objetivo difícil bajo presión.",
+      keywords: ["situación", "objetivo", "meta", "cliente", "necesidad", "propuesta", "cierre", "resultado", "logré", "porcentaje"]
+    },
+    {
+      competency: "Evaluación Crediticia y Análisis de Riesgos",
+      text: "Si un cliente emprendedor solicita un crédito capital de trabajo pero presenta retrasos leves en su historial crediticio y flujo de caja estacional, ¿qué criterios técnicos y cualitativos evaluarías antes de aprobar o denegar la operación?",
+      keywords: ["flujo", "caja", "capacidad", "pago", "historial", "central", "riesgo", "garantía", "endeudamiento", "liquidez", "sbs"]
+    },
+    {
+      competency: "Ética Bancaria, Secreto Bancario y Prevención (PLAFT)",
+      text: "Imagina que un cliente frecuente te pide agilizar una transferencia de alto monto sin presentar el sustento de origen de fondos, asegurando que traerá los documentos mañana. ¿Cómo actuarías frente a esta situación?",
+      keywords: ["normativa", "cumplimiento", "plaft", "lavado", "activos", "política", "procedimiento", "ética", "transparencia", "rechazar", "oficial"]
+    },
+    {
+      competency: "Resolución de Reclamos y Calidad de Servicio",
+      text: "Relata una experiencia en la que hayas tenido que atender a una persona molesta o resolver un error operativo. ¿Cómo manejaste la situación para recuperar su confianza?",
+      keywords: ["escucha", "empatía", "calma", "solución", "seguimiento", "cliente", "problema", "acuerdo", "satisfacción", "error"]
+    },
+    {
+      competency: "Dominio Técnico y Finanzas Corporativas",
+      text: "Explica con tus propias palabras la diferencia entre liquidez y solvencia en una empresa, y cómo influye la tasa de interés de referencia del Banco Central en las decisiones de financiamiento.",
+      keywords: ["liquidez", "corto", "plazo", "solvencia", "patrimonio", "deuda", "tasa", "interés", "costo", "financiamiento", "bcrp"]
+    }
+  ];
+
+  // State
+  let currentIdx = 0;
+  let mediaStream = null;
+  let mediaRecorder = null;
+  let recordedChunks = [];
+  let isRecording = false;
+  let timerInterval = null;
+  let secondsElapsed = 0;
+  const MAX_SECONDS = 90;
+
+  let recognition = null;
+  let currentTranscript = "";
+  let responses = [];
+  let cvEvaluation = { score: 0, summary: "" };
+  let availableSpanishVoices = [];
+
+  // Endpoint detection
+  const urlParams = new URLSearchParams(window.location.search);
+  const ENDPOINT_URL = urlParams.get('endpoint') || "";
+  document.getElementById('connStatus').textContent = ENDPOINT_URL ? "Conectado a Google Sheets" : "Modo Demo Local (sin endpoint)";
+
+  // MOTOR DE VOZ NATURAL (PRIORIZA VOCES NEURALES / NATURAL / ONLINE EN ESPAÑOL)
+  function scoreVoiceNaturalness(voice) {
+    const name = voice.name.toLowerCase();
+    const lang = voice.lang.toLowerCase();
+    let score = 0;
+
+    // Prioridad máxima: Voces neuronales / naturales (Edge Neural, Google, Apple Premium)
+    if (name.includes("natural")) score += 100;
+    if (name.includes("neural") || name.includes("online")) score += 85;
+    if (name.includes("google")) score += 70;
+    if (name.includes("paulina") || name.includes("mónica") || name.includes("monica") || name.includes("camila") || name.includes("dalia") || name.includes("paloma") || name.includes("elena")) score += 45;
+
+    // Preferencia regional Latinoamérica / Perú / México / Colombia / España
+    if (lang.includes("es-pe") || lang.includes("es-mx") || lang.includes("es-co") || lang.includes("es-419")) score += 30;
+    else if (lang.startsWith("es")) score += 15;
+
+    // Penalizar voces robóticas antiguas (eSpeak / Microsoft Desktop clásico sin Natural)
+    if (name.includes("espeak") || name.includes("sabina") || name.includes("helena")) score -= 20;
+
+    return score;
+  }
+
+  function populateNaturalVoices() {
+    if (!('speechSynthesis' in window)) return;
+    const allVoices = window.speechSynthesis.getVoices();
+    const esVoices = allVoices.filter(v => v.lang.toLowerCase().startsWith('es'));
+
+    // Ordenar de más natural a menos natural
+    esVoices.sort((a, b) => scoreVoiceNaturalness(b) - scoreVoiceNaturalness(a));
+    availableSpanishVoices = esVoices;
+
+    const select = document.getElementById('voiceSelect');
+    if (!select) return;
+    select.innerHTML = "";
+
+    if (esVoices.length === 0) {
+      const opt = document.createElement('option');
+      opt.textContent = "Voz predeterminada del navegador";
+      select.appendChild(opt);
+      return;
+    }
+
+    esVoices.forEach((v, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx;
+      const cleanLabel = v.name.replace(/Microsoft |Google |Online \(Natural\) - /g, '').trim();
+      const tag = (v.name.toLowerCase().includes('natural') || v.name.toLowerCase().includes('google')) ? "★ " : "";
+      opt.textContent = `${tag}${cleanLabel} (${v.lang})`;
+      select.appendChild(opt);
+    });
+  }
+
+  if ('speechSynthesis' in window) {
+    populateNaturalVoices();
+    window.speechSynthesis.onvoiceschanged = populateNaturalVoices;
+  }
+
+  // Blink animation for avatar
+  setInterval(() => {
+    const eyes = document.getElementById('eyesGroup');
+    if (eyes) {
+      eyes.style.opacity = "0.1";
+      setTimeout(() => eyes.style.opacity = "1", 140);
+    }
+  }, 3800);
+
+  function animateMouth(speaking) {
+    const mouth = document.getElementById('avatarMouth');
+    if (!mouth) return;
+    clearInterval(window._mouthTimer);
+    if (!speaking) {
+      mouth.setAttribute("d", "M98,99 Q110,103 122,99");
+      return;
+    }
+    let step = 0;
+    const shapes = [
+      "M98,98 Q110,111 122,98",
+      "M100,99 Q110,105 120,99",
+      "M97,98 Q110,114 123,98",
+      "M99,99 Q110,102 121,99"
+    ];
+    window._mouthTimer = setInterval(() => {
+      mouth.setAttribute("d", shapes[step % shapes.length]);
+      step++;
+    }, 145);
+  }
+
+  // Lectura natural dividida por cláusulas con pausas prosódicas reales
+  function speakQuestion() {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    clearInterval(window._mouthTimer);
+
+    const rawText = QUESTIONS[currentIdx].text;
+    // Dividir en frases por comas, puntos o signos de interrogación para respiración natural
+    const phrases = rawText
+      .split(/(?<=[,.;?])\s+/)
+      .map(s => s.trim())
+      .filter(Boolean);
+
+    const select = document.getElementById('voiceSelect');
+    const selectedVoice = (select && availableSpanishVoices[select.value]) ? availableSpanishVoices[select.value] : availableSpanishVoices[0];
+
+    let phraseIdx = 0;
+    animateMouth(true);
+
+    function speakNextPhrase() {
+      if (phraseIdx >= phrases.length) {
+        animateMouth(false);
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(phrases[phraseIdx]);
+      if (selectedVoice) {
+        utter.voice = selectedVoice;
+        utter.lang = selectedVoice.lang;
+      } else {
+        utter.lang = 'es-PE';
+      }
+
+      // Ligera variación orgánica de tono y velocidad según puntuación
+      const isQuestion = phrases[phraseIdx].endsWith('?');
+      utter.rate = 0.97;
+      utter.pitch = isQuestion ? 1.05 : 1.01;
+      utter.volume = 1.0;
+
+      utter.onend = () => {
+        phraseIdx++;
+        // Breve pausa natural entre cláusulas (160ms tras coma, 300ms tras punto)
+        const pauseMs = phrases[phraseIdx - 1].endsWith(',') ? 140 : 280;
+        setTimeout(speakNextPhrase, pauseMs);
+      };
+      utter.onerror = () => {
+        animateMouth(false);
+      };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    speakNextPhrase();
+  }
+
+  function evaluateCVAndLetter(cv, letter) {
+    const combined = (cv + " " + letter).toLowerCase();
+    const bankTerms = ["finanzas", "banca", "crédito", "riesgo", "excel", "contabilidad", "tesorería", "ventas", "atención", "cliente", "indicadores", "sbs", "flujo", "análisis", "presupuesto", "erp", "sap"];
+    let hits = 0;
+    bankTerms.forEach(t => { if (combined.includes(t)) hits++; });
+    const hasNumbers = /\d+%|\d+/.test(cv);
+    const lengthOk = cv.trim().length >= 80 && letter.trim().length >= 80;
+    let score = Math.min(100, Math.round((hits / 8) * 60 + (hasNumbers ? 20 : 5) + (lengthOk ? 20 : 5)));
+    let summary = `Palabras clave financieras detectadas: ${hits}. ${hasNumbers ? "Incluye logros cuantificables." : "Falta cuantificar logros con cifras/porcentajes."}`;
+    return { score, summary };
+  }
+
+  async function startInterviewSetup() {
+    const name = document.getElementById('studentName').value.trim();
+    const id = document.getElementById('studentId').value.trim();
+    const cv = document.getElementById('cvText').value.trim();
+    const letter = document.getElementById('coverLetter').value.trim();
+
+    if (!name || !id || !cv || !letter) {
+      alert("Por favor completa todos los campos obligatorios (Nombre, Código, Resumen de CV y Carta de Presentación).");
+      return;
+    }
+
+    cvEvaluation = evaluateCVAndLetter(cv, letter);
+
+    try {
+      mediaStream = await navigator.mediaDevices.getUserMedia({
+        video: { width: { ideal: 640 }, height: { ideal: 360 }, frameRate: { ideal: 20 } },
+        audio: true
+      });
+      document.getElementById('previewVideo').srcObject = mediaStream;
+    } catch (err) {
+      alert("No se pudo acceder a la cámara o micrófono. Verifica los permisos en tu navegador.");
+      return;
+    }
+
+    populateNaturalVoices();
+    setupSpeechRecognition();
+    document.getElementById('secStep1').classList.add('hidden');
+    document.getElementById('secStep2').classList.remove('hidden');
+    document.getElementById('st1').classList.replace('active', 'done');
+    document.getElementById('st2').classList.add('active');
+    loadQuestion(0);
+  }
+
+  function setupSpeechRecognition() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) return;
+    recognition = new SpeechRec();
+    recognition.lang = 'es-PE';
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    recognition.onresult = (event) => {
+      let interim = "";
+      let finalTxt = "";
+      for (let i = 0; i < event.results.length; i++) {
+        if (event.results[i].isFinal) finalTxt += event.results[i][0].transcript + " ";
+        else interim += event.results[i][0].transcript;
+      }
+      currentTranscript = (finalTxt + interim).trim();
+      document.getElementById('liveTranscript').textContent = currentTranscript || "Escuchando...";
+    };
+  }
+
+  function loadQuestion(idx) {
+    currentIdx = idx;
+    currentTranscript = "";
+    document.getElementById('qCounter').textContent = `Pregunta ${idx + 1} de ${QUESTIONS.length}`;
+    document.getElementById('qCompetency').textContent = `Competencia: ${QUESTIONS[idx].competency}`;
+    document.getElementById('qPrompt').textContent = QUESTIONS[idx].text;
+    document.getElementById('liveTranscript').textContent = "Presiona 'Grabar Respuesta' y responde con claridad...";
+    document.getElementById('recTimer').textContent = "00:00 / 01:30";
+    document.getElementById('btnNext').disabled = true;
+    document.getElementById('btnNext').textContent = (idx === QUESTIONS.length - 1) ? "Finalizar Entrevista ➔" : "Siguiente Pregunta ➔";
+    speakQuestion();
+  }
+
+  function toggleRecording() {
+    if (!isRecording) startRecording();
+    else stopRecording();
+  }
+
+  function startRecording() {
+    window.speechSynthesis.cancel();
+    animateMouth(false);
+    recordedChunks = [];
+    currentTranscript = "";
+    document.getElementById('liveTranscript').textContent = "Escuchando tu respuesta...";
+
+    let options = { mimeType: 'video/webm;codecs=vp8,opus', videoBitsPerSecond: 250000, audioBitsPerSecond: 64000 };
+    if (!MediaRecorder.isTypeSupported(options.mimeType)) {
+      options = { videoBitsPerSecond: 250000, audioBitsPerSecond: 64000 };
+    }
+
+    mediaRecorder = new MediaRecorder(mediaStream, options);
+    mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) recordedChunks.push(e.data); };
+    mediaRecorder.onstop = () => {
+      const blob = new Blob(recordedChunks, { type: 'video/webm' });
+      saveCurrentResponse(blob);
+    };
+
+    mediaRecorder.start(1000);
+    if (recognition) { try { recognition.start(); } catch(e){} }
+
+    isRecording = true;
+    secondsElapsed = 0;
+    document.getElementById('recIndicator').classList.remove('hidden');
+    document.getElementById('btnRecord').textContent = "⏹ Detener Grabación";
+    document.getElementById('btnRecord').classList.replace('btn-danger', 'btn-secondary');
+    document.getElementById('btnNext').disabled = true;
+
+    timerInterval = setInterval(() => {
+      secondsElapsed++;
+      const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+      const secs = String(secondsElapsed % 60).padStart(2, '0');
+      document.getElementById('recTimer').textContent = `${mins}:${secs} / 01:30`;
+      if (secondsElapsed >= MAX_SECONDS) stopRecording();
+    }, 1000);
+  }
+
+  function stopRecording() {
+    if (!isRecording) return;
+    isRecording = false;
+    clearInterval(timerInterval);
+    if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+    if (recognition) { try { recognition.stop(); } catch(e){} }
+
+    document.getElementById('recIndicator').classList.add('hidden');
+    document.getElementById('btnRecord').textContent = "↻ Volver a Grabar";
+    document.getElementById('btnRecord').classList.replace('btn-secondary', 'btn-danger');
+    document.getElementById('btnNext').disabled = false;
+  }
+
+  function saveCurrentResponse(blob) {
+    const q = QUESTIONS[currentIdx];
+    const txt = currentTranscript || "(Sin transcripción automática detectada)";
+    const lower = txt.toLowerCase();
+    let kwMatches = 0;
+    q.keywords.forEach(k => { if (lower.includes(k)) kwMatches++; });
+
+    const wordCount = txt.split(/\s+/).filter(Boolean).length;
+    const fillerCount = (lower.match(/\b(este|ehhh|mmm|o sea|bueno|digamos)\b/g) || []).length;
+    const starIndicators = (lower.match(/\b(cuando|entonces|decidí|implementé|logré|resultado|finalmente|cliente|equipo)\b/g) || []).length;
+
+    let qScore = Math.min(100, Math.round(
+      Math.min(40, (wordCount / 45) * 40) +
+      Math.min(35, (kwMatches / 4) * 35) +
+      Math.min(25, (starIndicators / 3) * 25) -
+      (fillerCount * 3)
+    ));
+    qScore = Math.max(15, qScore);
+
+    const feedback = `Palabras: ${wordCount} | Términos bancarios clave: ${kwMatches}/${q.keywords.length} | Muletillas: ${fillerCount}.`;
+    responses[currentIdx] = {
+      question: q.text,
+      competency: q.competency,
+      transcript: txt,
+      blob: blob,
+      duration: secondsElapsed,
+      score: qScore,
+      feedback: feedback
+    };
+  }
+
+  function nextQuestion() {
+    if (currentIdx < QUESTIONS.length - 1) {
+      document.getElementById('btnRecord').textContent = "● Grabar Respuesta";
+      loadQuestion(currentIdx + 1);
+    } else {
+      finishInterview();
+    }
+  }
+
+  function finishInterview() {
+    window.speechSynthesis.cancel();
+    if (mediaStream) mediaStream.getTracks().forEach(t => t.stop());
+    document.getElementById('secStep2').classList.add('hidden');
+    document.getElementById('secStep3').classList.remove('hidden');
+    document.getElementById('st2').classList.replace('active', 'done');
+    document.getElementById('st3').classList.add('active');
+
+    const avgInt = Math.round(responses.reduce((acc, r) => acc + r.score, 0) / responses.length);
+    const overall = Math.round(cvEvaluation.score * 0.3 + avgInt * 0.7);
+
+    document.getElementById('resOverall').textContent = overall + "%";
+    document.getElementById('resCv').textContent = cvEvaluation.score + "%";
+    document.getElementById('resInterview').textContent = avgInt + "%";
+
+    const list = document.getElementById('reviewList');
+    list.innerHTML = responses.map((r, i) => `
+      <div class="q-review">
+        <div><span class="pill-tag">Pregunta ${i+1}</span> <strong>${r.competency}</strong> — Puntaje: <strong>${r.score}%</strong></div>
+        <div style="font-size:0.88rem; color:var(--primary); margin:4px 0;">${r.question}</div>
+        <div style="font-size:0.82rem; color:var(--muted);"><em>Transcripción:</em> "${r.transcript}"</div>
+        <div style="font-size:0.8rem; color:var(--accent-hover); margin-top:2px;">${r.feedback} (${(r.blob.size / (1024*1024)).toFixed(2)} MB)</div>
+      </div>
+    `).join('');
+  }
+
+  function blobToBase64(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(reader.result.split(',')[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  // ENVÍO SECUENCIAL (1 VIDEO POR PETICIÓN + REPORTE FINAL)
+  async function submitSequential() {
+    if (!ENDPOINT_URL) {
+      alert("No hay un parámetro ?endpoint=... configurado en la URL. Agrega ?endpoint=TU_URL_APPS_SCRIPT para guardar en Google Sheets y Drive.");
+      return;
+    }
+
+    const btn = document.getElementById('btnSubmitAll');
+    const progCont = document.getElementById('progressContainer');
+    const progBar = document.getElementById('progressBar');
+    const progDet = document.getElementById('progressDetail');
+
+    btn.disabled = true;
+    progCont.classList.remove('hidden');
+
+    const studentName = document.getElementById('studentName').value.trim();
+    const studentId = document.getElementById('studentId').value.trim();
+    const courseName = document.getElementById('courseName').value.trim();
+    const targetRole = document.getElementById('targetRole').value;
+    const cvText = document.getElementById('cvText').value.trim();
+    const coverLetter = document.getElementById('coverLetter').value.trim();
+
+    const totalSteps = responses.length + 1;
+    const videoLinks = [];
+
+    try {
+      for (let i = 0; i < responses.length; i++) {
+        progDet.textContent = `Subiendo video ${i + 1} de ${responses.length} a Google Drive...`;
+        progBar.style.width = `${Math.round(((i) / totalSteps) * 100)}%`;
+
+        const base64Data = await blobToBase64(responses[i].blob);
+        const res = await fetch(ENDPOINT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'uploadVideo',
+            course: courseName,
+            studentName: studentName,
+            studentId: studentId,
+            questionIndex: i + 1,
+            videoBase64: base64Data
+          })
+        });
+
+        const data = await res.json();
+        if (data.status === 'ok' && data.url) {
+          videoLinks.push(`P${i+1}: ${data.url}`);
+        } else {
+          throw new Error(data.message || `Error al subir video ${i+1}`);
+        }
+      }
+
+      progDet.textContent = "Registrando calificaciones y transcripciones en Google Sheets...";
+      progBar.style.width = "90%";
+
+      const avgInt = Math.round(responses.reduce((acc, r) => acc + r.score, 0) / responses.length);
+      const overall = Math.round(cvEvaluation.score * 0.3 + avgInt * 0.7);
+
+      const finalRes = await fetch(ENDPOINT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'submitReport',
+          course: courseName,
+          studentName: studentName,
+          studentId: studentId,
+          targetRole: targetRole,
+          overallScore: overall + "%",
+          cvScore: cvEvaluation.score + "%",
+          interviewAvg: avgInt + "%",
+          cvSummary: cvEvaluation.summary + " | CV: " + cvText.substring(0, 300),
+          coverLetter: coverLetter,
+          scoresByQuestion: responses.map((r, i) => `P${i+1}: ${r.score}%`).join(" | "),
+          transcripts: responses.map((r, i) => `P${i+1}: ${r.transcript}`).join("\\n"),
+          videoLinks: videoLinks.join("\\n")
+        })
+      });
+
+      const finalData = await finalRes.json();
+      if (finalData.status === 'ok') {
+        progBar.style.width = "100%";
+        progDet.style.color = "var(--success)";
+        progDet.textContent = "✅ ¡Entrevista enviada y registrada con éxito! Ya puedes cerrar esta ventana.";
+        btn.textContent = "✔ Enviado";
+      } else {
+        throw new Error(finalData.message || "Error al guardar el reporte en Sheets.");
+      }
+    } catch (err) {
+      progDet.style.color = "var(--danger)";
+      progDet.textContent = "❌ Error en el envío: " + err.message + ". Puedes volver a intentarlo.";
+      btn.disabled = false;
+    }
+  }
+</script>
+</body>
+</html>

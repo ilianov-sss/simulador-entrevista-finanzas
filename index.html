@@ -176,20 +176,20 @@
     </div>
 
     <div style="display: flex; justify-content: flex-end;">
-      <button class="btn btn-primary" onclick="startInterviewSetup()">Iniciar Entrevista con Cámara y Micrófono ➔</button>
+      <button class="btn btn-primary" onclick="startInterviewSetup()">Start Interview with Camera & Microphone ➔</button>
     </div>
   </div>
 
   <!-- STEP 2: INTERVIEW STAGE -->
   <div id="secStep2" class="card hidden">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-      <h2 style="border:none; margin:0; padding:0;">Sala de Evaluación Bancaria</h2>
-      <span id="qCounter" class="badge" style="background:var(--primary); color:white;">Pregunta 1 de 6</span>
+      <h2 style="border:none; margin:0; padding:0;">Banking Assessment Room</h2>
+      <span id="qCounter" class="badge" style="background:var(--primary); color:white;">Question 1 of 6</span>
     </div>
 
     <div class="question-banner">
-      <div class="question-meta" id="qCompetency">Competencia: Orientación Comercial y Ética</div>
-      <div class="question-text" id="qPrompt">Cargando pregunta...</div>
+      <div class="question-meta" id="qCompetency">Competency: Commercial Orientation & Ethics</div>
+      <div class="question-text" id="qPrompt">Loading question...</div>
     </div>
 
     <div class="stage-grid">
@@ -228,11 +228,11 @@
           <!-- Mouth -->
           <path id="avatarMouth" d="M98,99 Q110,103 122,99" stroke="#991b1b" stroke-width="3" fill="none" stroke-linecap="round"/>
         </svg>
-        <div style="font-size:0.85rem; font-weight:600; margin-top:4px;">Lic. Valeria Mendoza</div>
-        <div style="font-size:0.75rem; color:#94a3b8;">Gerente de Selección - Banca & Finanzas</div>
+        <div style="font-size:0.85rem; font-weight:600; margin-top:4px;">Ms. Valeria Mendoza</div>
+        <div style="font-size:0.75rem; color:#94a3b8;">Hiring Manager - Banking & Finance</div>
         <div class="voice-selector-wrap">
-          <select id="voiceSelect" class="voice-select" title="Seleccionar voz natural"></select>
-          <button class="btn btn-outline" style="color:white; border-color:rgba(255,255,255,0.3); padding:5px 10px; font-size:0.78rem;" onclick="speakQuestion()">🔊 Repetir</button>
+          <select id="voiceSelect" class="voice-select" title="Select a natural voice"></select>
+          <button class="btn btn-outline" style="color:white; border-color:rgba(255,255,255,0.3); padding:5px 10px; font-size:0.78rem;" onclick="speakQuestion()">🔊 Repeat</button>
         </div>
       </div>
 
@@ -243,15 +243,15 @@
           <div id="recIndicator" class="rec-badge hidden"><span class="rec-dot"></span> GRABANDO</div>
         </div>
         <div class="transcript-box">
-          <strong style="font-size:0.78rem; color:var(--muted);">TRANSCRIPCIÓN EN VIVO (ESPAÑOL):</strong>
-          <div id="liveTranscript" style="margin-top:4px; font-style:italic; color:#334155;">Presiona "Grabar Respuesta" y responde aplicando la metodología STAR...</div>
+          <strong style="font-size:0.78rem; color:var(--muted);">LIVE TRANSCRIPT (ENGLISH):</strong>
+          <div id="liveTranscript" style="margin-top:4px; font-style:italic; color:#334155;">Press "Record Answer" and reply using the STAR method...</div>
         </div>
       </div>
     </div>
 
     <div class="controls-bar">
-      <button id="btnRecord" class="btn btn-danger" onclick="toggleRecording()">● Grabar Respuesta</button>
-      <button id="btnNext" class="btn btn-secondary" onclick="nextQuestion()" disabled>Siguiente Pregunta ➔</button>
+      <button id="btnRecord" class="btn btn-danger" onclick="toggleRecording()">● Record Answer</button>
+      <button id="btnNext" class="btn btn-secondary" onclick="nextQuestion()" disabled>Next Question ➔</button>
       <span id="recTimer" class="timer">00:00 / 01:30</span>
     </div>
   </div>
@@ -296,34 +296,34 @@
   // 1. PREGUNTAS ESPECIALIZADAS EN ADMINISTRACIÓN BANCARIA Y FINANCIERA
   const QUESTIONS = [
     {
-      competency: "Presentación Ejecutiva y Perfil Financiero",
-      text: "Cuéntame brevemente sobre tu formación en Administración Bancaria y Financiera, qué herramientas cuantitativas dominas y por qué te interesa desarrollar tu línea de carrera en nuestra entidad financiera.",
-      keywords: ["finanzas", "banca", "excel", "análisis", "cliente", "riesgo", "metas", "servicio", "indicadores", "crédito"]
+      competency: "Executive Presentation & Financial Profile",
+      text: "Tell me briefly about your background in Banking and Financial Management, which quantitative tools you master, and why you are interested in developing your career path at our financial institution.",
+      keywords: ["finance", "banking", "excel", "analysis", "client", "risk", "goals", "service", "indicators", "credit"]
     },
     {
-      competency: "Gestión Comercial y Colocación de Productos",
-      text: "En banca comercial trabajamos bajo metas exigentes de colocación de créditos, tarjetas o seguros. Describe una situación en la que tuviste que persuadir a un cliente o cumplir un objetivo difícil bajo presión.",
-      keywords: ["situación", "objetivo", "meta", "cliente", "necesidad", "propuesta", "cierre", "resultado", "logré", "porcentaje"]
+      competency: "Commercial Management & Product Placement",
+      text: "In commercial banking we work under demanding targets for placing loans, cards or insurance. Describe a situation where you had to persuade a client or meet a difficult goal under pressure.",
+      keywords: ["situation", "objective", "goal", "client", "need", "proposal", "closing", "result", "achieved", "percentage"]
     },
     {
-      competency: "Evaluación Crediticia y Análisis de Riesgos",
-      text: "Si un cliente emprendedor solicita un crédito capital de trabajo pero presenta retrasos leves en su historial crediticio y flujo de caja estacional, ¿qué criterios técnicos y cualitativos evaluarías antes de aprobar o denegar la operación?",
-      keywords: ["flujo", "caja", "capacidad", "pago", "historial", "central", "riesgo", "garantía", "endeudamiento", "liquidez", "sbs"]
+      competency: "Credit Evaluation & Risk Analysis",
+      text: "If an entrepreneur applies for a working capital loan but shows minor delays in their credit history and a seasonal cash flow, which technical and qualitative criteria would you assess before approving or rejecting the operation?",
+      keywords: ["cash", "flow", "capacity", "payment", "history", "bureau", "risk", "collateral", "leverage", "liquidity"]
     },
     {
-      competency: "Ética Bancaria, Secreto Bancario y Prevención (PLAFT)",
-      text: "Imagina que un cliente frecuente te pide agilizar una transferencia de alto monto sin presentar el sustento de origen de fondos, asegurando que traerá los documentos mañana. ¿Cómo actuarías frente a esta situación?",
-      keywords: ["normativa", "cumplimiento", "plaft", "lavado", "activos", "política", "procedimiento", "ética", "transparencia", "rechazar", "oficial"]
+      competency: "Banking Ethics, Confidentiality & AML Prevention",
+      text: "Imagine a frequent client asks you to speed up a high value transfer without providing proof of the source of funds, promising to bring the documents tomorrow. How would you act in this situation?",
+      keywords: ["regulation", "compliance", "aml", "laundering", "policy", "procedure", "ethics", "transparency", "reject", "officer"]
     },
     {
-      competency: "Resolución de Reclamos y Calidad de Servicio",
-      text: "Relata una experiencia en la que hayas tenido que atender a una persona molesta o resolver un error operativo. ¿Cómo manejaste la situación para recuperar su confianza?",
-      keywords: ["escucha", "empatía", "calma", "solución", "seguimiento", "cliente", "problema", "acuerdo", "satisfacción", "error"]
+      competency: "Complaint Resolution & Service Quality",
+      text: "Tell me about a time you had to deal with an upset person or fix an operational error. How did you handle the situation to regain their trust?",
+      keywords: ["listen", "empathy", "calm", "solution", "follow-up", "client", "problem", "agreement", "satisfaction", "error"]
     },
     {
-      competency: "Dominio Técnico y Finanzas Corporativas",
-      text: "Explica con tus propias palabras la diferencia entre liquidez y solvencia en una empresa, y cómo influye la tasa de interés de referencia del Banco Central en las decisiones de financiamiento.",
-      keywords: ["liquidez", "corto", "plazo", "solvencia", "patrimonio", "deuda", "tasa", "interés", "costo", "financiamiento", "bcrp"]
+      competency: "Technical Mastery & Corporate Finance",
+      text: "In your own words, explain the difference between liquidity and solvency in a company, and how the central bank reference interest rate influences financing decisions.",
+      keywords: ["liquidity", "short", "term", "solvency", "equity", "debt", "rate", "interest", "cost", "financing"]
     }
   ];
 
@@ -358,14 +358,14 @@
     if (name.includes("natural")) score += 100;
     if (name.includes("neural") || name.includes("online")) score += 85;
     if (name.includes("google")) score += 70;
-    if (name.includes("paulina") || name.includes("mónica") || name.includes("monica") || name.includes("camila") || name.includes("dalia") || name.includes("paloma") || name.includes("elena")) score += 45;
+    if (name.includes("aria") || name.includes("jenny") || name.includes("michelle") || name.includes("ana") || name.includes("libby") || name.includes("sonia") || name.includes("emma") || name.includes("guy") || name.includes("ryan")) score += 45;
 
-    // Preferencia regional Latinoamérica / Perú / México / Colombia / España
-    if (lang.includes("es-pe") || lang.includes("es-mx") || lang.includes("es-co") || lang.includes("es-419")) score += 30;
-    else if (lang.startsWith("es")) score += 15;
+    // Regional preference: US / UK / international English
+    if (lang.includes("en-us") || lang.includes("en-gb") || lang.includes("en-au") || lang.includes("en-ca")) score += 30;
+    else if (lang.startsWith("en")) score += 15;
 
-    // Penalizar voces robóticas antiguas (eSpeak / Microsoft Desktop clásico sin Natural)
-    if (name.includes("espeak") || name.includes("sabina") || name.includes("helena")) score -= 20;
+    // Penalize older robotic voices (eSpeak / classic Microsoft Desktop without Natural)
+    if (name.includes("espeak") || name.includes("david") || name.includes("zira") || name.includes("mark")) score -= 20;
 
     return score;
   }
@@ -373,7 +373,7 @@
   function populateNaturalVoices() {
     if (!('speechSynthesis' in window)) return;
     const allVoices = window.speechSynthesis.getVoices();
-    const esVoices = allVoices.filter(v => v.lang.toLowerCase().startsWith('es'));
+    const esVoices = allVoices.filter(v => v.lang.toLowerCase().startsWith('en'));
 
     // Ordenar de más natural a menos natural
     esVoices.sort((a, b) => scoreVoiceNaturalness(b) - scoreVoiceNaturalness(a));
@@ -385,7 +385,7 @@
 
     if (esVoices.length === 0) {
       const opt = document.createElement('option');
-      opt.textContent = "Voz predeterminada del navegador";
+      opt.textContent = "Default browser voice";
       select.appendChild(opt);
       return;
     }
@@ -464,7 +464,7 @@
         utter.voice = selectedVoice;
         utter.lang = selectedVoice.lang;
       } else {
-        utter.lang = 'es-PE';
+        utter.lang = 'en-US';
       }
 
       // Ligera variación orgánica de tono y velocidad según puntuación
@@ -538,7 +538,7 @@
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRec) return;
     recognition = new SpeechRec();
-    recognition.lang = 'es-PE';
+    recognition.lang = 'en-US';
     recognition.continuous = true;
     recognition.interimResults = true;
     recognition.onresult = (event) => {
@@ -549,20 +549,20 @@
         else interim += event.results[i][0].transcript;
       }
       currentTranscript = (finalTxt + interim).trim();
-      document.getElementById('liveTranscript').textContent = currentTranscript || "Escuchando...";
+      document.getElementById('liveTranscript').textContent = currentTranscript || "Listening...";
     };
   }
 
   function loadQuestion(idx) {
     currentIdx = idx;
     currentTranscript = "";
-    document.getElementById('qCounter').textContent = `Pregunta ${idx + 1} de ${QUESTIONS.length}`;
-    document.getElementById('qCompetency').textContent = `Competencia: ${QUESTIONS[idx].competency}`;
+    document.getElementById('qCounter').textContent = `Question ${idx + 1} of ${QUESTIONS.length}`;
+    document.getElementById('qCompetency').textContent = `Competency: ${QUESTIONS[idx].competency}`;
     document.getElementById('qPrompt').textContent = QUESTIONS[idx].text;
-    document.getElementById('liveTranscript').textContent = "Presiona 'Grabar Respuesta' y responde con claridad...";
+    document.getElementById('liveTranscript').textContent = "Press 'Record Answer' and reply clearly...";
     document.getElementById('recTimer').textContent = "00:00 / 01:30";
     document.getElementById('btnNext').disabled = true;
-    document.getElementById('btnNext').textContent = (idx === QUESTIONS.length - 1) ? "Finalizar Entrevista ➔" : "Siguiente Pregunta ➔";
+    document.getElementById('btnNext').textContent = (idx === QUESTIONS.length - 1) ? "Finish Interview ➔" : "Next Question ➔";
     speakQuestion();
   }
 
@@ -576,7 +576,7 @@
     animateMouth(false);
     recordedChunks = [];
     currentTranscript = "";
-    document.getElementById('liveTranscript').textContent = "Escuchando tu respuesta...";
+    document.getElementById('liveTranscript').textContent = "Listening to your answer...";
 
     let options = { mimeType: 'video/webm;codecs=vp8,opus', videoBitsPerSecond: 250000, audioBitsPerSecond: 64000 };
     if (!MediaRecorder.isTypeSupported(options.mimeType)) {
@@ -596,7 +596,7 @@
     isRecording = true;
     secondsElapsed = 0;
     document.getElementById('recIndicator').classList.remove('hidden');
-    document.getElementById('btnRecord').textContent = "⏹ Detener Grabación";
+    document.getElementById('btnRecord').textContent = "⏹ Stop Recording";
     document.getElementById('btnRecord').classList.replace('btn-danger', 'btn-secondary');
     document.getElementById('btnNext').disabled = true;
 
@@ -617,21 +617,21 @@
     if (recognition) { try { recognition.stop(); } catch(e){} }
 
     document.getElementById('recIndicator').classList.add('hidden');
-    document.getElementById('btnRecord').textContent = "↻ Volver a Grabar";
+    document.getElementById('btnRecord').textContent = "↻ Re-record";
     document.getElementById('btnRecord').classList.replace('btn-secondary', 'btn-danger');
     document.getElementById('btnNext').disabled = false;
   }
 
   function saveCurrentResponse(blob) {
     const q = QUESTIONS[currentIdx];
-    const txt = currentTranscript || "(Sin transcripción automática detectada)";
+    const txt = currentTranscript || "(No automatic transcript detected)";
     const lower = txt.toLowerCase();
     let kwMatches = 0;
     q.keywords.forEach(k => { if (lower.includes(k)) kwMatches++; });
 
     const wordCount = txt.split(/\s+/).filter(Boolean).length;
-    const fillerCount = (lower.match(/\b(este|ehhh|mmm|o sea|bueno|digamos)\b/g) || []).length;
-    const starIndicators = (lower.match(/\b(cuando|entonces|decidí|implementé|logré|resultado|finalmente|cliente|equipo)\b/g) || []).length;
+    const fillerCount = (lower.match(/\b(um+|uh+|like|you know|basically|actually|so)\b/g) || []).length;
+    const starIndicators = (lower.match(/\b(when|then|decided|implemented|achieved|result|finally|client|team)\b/g) || []).length;
 
     let qScore = Math.min(100, Math.round(
       Math.min(40, (wordCount / 45) * 40) +
@@ -641,7 +641,7 @@
     ));
     qScore = Math.max(15, qScore);
 
-    const feedback = `Palabras: ${wordCount} | Términos bancarios clave: ${kwMatches}/${q.keywords.length} | Muletillas: ${fillerCount}.`;
+    const feedback = `Words: ${wordCount} | Key banking terms: ${kwMatches}/${q.keywords.length} | Fillers: ${fillerCount}.`;
     responses[currentIdx] = {
       question: q.text,
       competency: q.competency,
@@ -655,7 +655,7 @@
 
   function nextQuestion() {
     if (currentIdx < QUESTIONS.length - 1) {
-      document.getElementById('btnRecord').textContent = "● Grabar Respuesta";
+      document.getElementById('btnRecord').textContent = "● Record Answer";
       loadQuestion(currentIdx + 1);
     } else {
       finishInterview();

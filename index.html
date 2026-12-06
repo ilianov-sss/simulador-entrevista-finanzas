@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>InterviewStudio AI - Administración Bancaria y Financiera</title>
+<title>InterviewStudio AI - Banking & Financial Management</title>
 <style>
   :root {
     --primary: #0f294a;
@@ -122,56 +122,56 @@
 <body>
 
 <header>
-  <h1>🏦 InterviewStudio AI <span class="badge">Administración Bancaria y Financiera</span></h1>
-  <div id="connStatus" class="badge">Modo: Conectando...</div>
+  <h1>🏦 InterviewStudio AI <span class="badge">Banking & Financial Management</span></h1>
+  <div id="connStatus" class="badge">Mode: Connecting...</div>
 </header>
 
 <div class="container">
   <div class="stepper">
-    <div id="st1" class="step-pill active">1. Perfil y Postulación</div>
-    <div id="st2" class="step-pill">2. Entrevista Simulada</div>
-    <div id="st3" class="step-pill">3. Evaluación y Envío</div>
+    <div id="st1" class="step-pill active">1. Profile & Application</div>
+    <div id="st2" class="step-pill">2. Mock Interview</div>
+    <div id="st3" class="step-pill">3. Evaluation & Submission</div>
   </div>
 
   <!-- STEP 1: CANDIDATE & APPLICATION -->
   <div id="secStep1" class="card">
-    <h2>Datos del Postulante y Puesto Objetivo</h2>
+    <h2>Candidate & Target Role Details</h2>
     <div class="grid-2" style="margin-bottom: 14px;">
       <div>
-        <label for="courseName">Curso / Taller Académico</label>
-        <input type="text" id="courseName" value="Administración Bancaria y Financiera - Taller de Empleabilidad">
+        <label for="courseName">Course / Academic Workshop</label>
+        <input type="text" id="courseName" value="Banking and Financial Management - Employability Workshop">
       </div>
       <div>
-        <label for="targetRole">Puesto Financiero al que Postula</label>
+        <label for="targetRole">Financial Role You Are Applying For</label>
         <select id="targetRole">
-          <option value="Asesor de Servicios Financieros / Plataforma">Asesor de Servicios Financieros / Plataforma</option>
-          <option value="Analista de Créditos y Riesgos">Analista de Créditos y Riesgos</option>
-          <option value="Ejecutivo de Banca Negocios / Pyme">Ejecutivo de Banca Negocios / Pyme</option>
-          <option value="Asistente de Tesorería y Finanzas Corporativas">Asistente de Tesorería y Finanzas Corporativas</option>
-          <option value="Analista de Operaciones Bancarias y Cumplimiento (PLAFT)">Analista de Operaciones Bancarias y Cumplimiento (PLAFT)</option>
+          <option value="Financial Services / Platform Advisor">Financial Services / Platform Advisor</option>
+          <option value="Credit and Risk Analyst">Credit and Risk Analyst</option>
+          <option value="Business / SME Banking Executive">Business / SME Banking Executive</option>
+          <option value="Treasury and Corporate Finance Assistant">Treasury and Corporate Finance Assistant</option>
+          <option value="Banking Operations and Compliance Analyst (AML)">Banking Operations and Compliance Analyst (AML)</option>
         </select>
       </div>
     </div>
 
     <div class="grid-2" style="margin-bottom: 14px;">
       <div>
-        <label for="studentName">Apellidos y Nombres Completos *</label>
-        <input type="text" id="studentName" placeholder="Ej. Quispe Mamani, Carlos Alberto" required>
+        <label for="studentName">Full Name (Last, First) *</label>
+        <input type="text" id="studentName" placeholder="e.g. Quispe Mamani, Carlos Alberto" required>
       </div>
       <div>
-        <label for="studentId">Código de Estudiante / DNI *</label>
-        <input type="text" id="studentId" placeholder="Ej. 2023104589" required>
+        <label for="studentId">Student ID / National ID *</label>
+        <input type="text" id="studentId" placeholder="e.g. 2023104589" required>
       </div>
     </div>
 
     <div class="grid-2" style="margin-bottom: 16px;">
       <div>
-        <label for="cvText">Resumen de CV (Experiencia, logros cuantificables y herramientas: Excel, SAP, SQL, etc.) *</label>
-        <textarea id="cvText" placeholder="Pega aquí tu perfil profesional, prácticas preprofesionales, logros en ventas/análisis, manejo de Excel financiero, normativa SBS..."></textarea>
+        <label for="cvText">CV Summary (Experience, quantifiable achievements and tools: Excel, SAP, SQL, etc.) *</label>
+        <textarea id="cvText" placeholder="Paste your professional profile, internships, sales/analysis achievements, financial Excel skills, regulatory knowledge..."></textarea>
       </div>
       <div>
-        <label for="coverLetter">Carta de Presentación (Motivación para el sector bancario/financiero) *</label>
-        <textarea id="coverLetter" placeholder="Redacta brevemente por qué deseas integrarte a la entidad financiera y qué valor aportas al puesto..."></textarea>
+        <label for="coverLetter">Cover Letter (Motivation for the banking/financial sector) *</label>
+        <textarea id="coverLetter" placeholder="Briefly state why you want to join the financial institution and the value you bring to the role..."></textarea>
       </div>
     </div>
 
@@ -258,33 +258,33 @@
 
   <!-- STEP 3: FEEDBACK & SEQUENTIAL UPLOAD -->
   <div id="secStep3" class="card hidden">
-    <h2>Resultados Preliminares y Envío al Docente</h2>
+    <h2>Preliminary Results & Submission to Instructor</h2>
     <div class="score-box">
       <div class="metric-card">
         <div class="metric-val" id="resOverall">0%</div>
-        <div class="metric-lbl">Puntaje Global</div>
+        <div class="metric-lbl">Overall Score</div>
       </div>
       <div class="metric-card">
         <div class="metric-val" id="resCv">0%</div>
-        <div class="metric-lbl">CV y Carta</div>
+        <div class="metric-lbl">CV & Cover Letter</div>
       </div>
       <div class="metric-card">
         <div class="metric-val" id="resInterview">0%</div>
-        <div class="metric-lbl">Entrevista (STAR & Léxico)</div>
+        <div class="metric-lbl">Interview (STAR & Vocabulary)</div>
       </div>
     </div>
 
     <div id="uploadPanel" style="background:#f0fdf4; border:1px solid #bbf7d0; padding:16px; border-radius:10px; margin-bottom:18px;">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <div>
-          <strong style="color:var(--primary);">Listo para enviar evidencias en video y reporte</strong>
-          <div id="uploadStatusText" style="font-size:0.85rem; color:var(--muted);">Los videos se subirán uno por uno para evitar saturación en móvil o PC.</div>
+          <strong style="color:var(--primary);">Ready to submit video evidence and report</strong>
+          <div id="uploadStatusText" style="font-size:0.85rem; color:var(--muted);">Videos will be uploaded one by one to avoid overloading mobile or PC.</div>
         </div>
-        <button id="btnSubmitAll" class="btn btn-primary" onclick="submitSequential()">📤 Enviar Todo al Instructor</button>
+        <button id="btnSubmitAll" class="btn btn-primary" onclick="submitSequential()">📤 Submit Everything to Instructor</button>
       </div>
       <div id="progressContainer" class="hidden">
         <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
-        <div id="progressDetail" style="font-size:0.8rem; font-weight:600; color:var(--primary);">Preparando archivos...</div>
+        <div id="progressDetail" style="font-size:0.8rem; font-weight:600; color:var(--primary);">Preparing files...</div>
       </div>
     </div>
 
@@ -346,7 +346,7 @@
   // Endpoint detection
   const urlParams = new URLSearchParams(window.location.search);
   const ENDPOINT_URL = urlParams.get('endpoint') || "https://script.google.com/macros/s/AKfycbxK8WxIv2qxf359RW3pKSfy595NrpIBq7kTY0HxyH3MvxXPuuYEFPPGU0pnRjLxcQ3R/exec";
-  document.getElementById('connStatus').textContent = ENDPOINT_URL ? "Conectado a Google Sheets" : "Modo Demo Local (sin endpoint)";
+  document.getElementById('connStatus').textContent = ENDPOINT_URL ? "Connected to Google Sheets" : "Local Demo Mode (no endpoint)";
 
   // MOTOR DE VOZ NATURAL (PRIORIZA VOCES NEURALES / NATURAL / ONLINE EN ESPAÑOL)
   function scoreVoiceNaturalness(voice) {
@@ -497,7 +497,7 @@
     const hasNumbers = /\d+%|\d+/.test(cv);
     const lengthOk = cv.trim().length >= 80 && letter.trim().length >= 80;
     let score = Math.min(100, Math.round((hits / 8) * 60 + (hasNumbers ? 20 : 5) + (lengthOk ? 20 : 5)));
-    let summary = `Palabras clave financieras detectadas: ${hits}. ${hasNumbers ? "Incluye logros cuantificables." : "Falta cuantificar logros con cifras/porcentajes."}`;
+    let summary = `Financial keywords detected: ${hits}. ${hasNumbers ? "Includes quantifiable achievements." : "Missing quantified achievements with figures/percentages."}`;
     return { score, summary };
   }
 
@@ -508,7 +508,7 @@
     const letter = document.getElementById('coverLetter').value.trim();
 
     if (!name || !id || !cv || !letter) {
-      alert("Por favor completa todos los campos obligatorios (Nombre, Código, Resumen de CV y Carta de Presentación).");
+      alert("Please fill in all required fields (Name, ID, CV Summary and Cover Letter).");
       return;
     }
 
@@ -521,7 +521,7 @@
       });
       document.getElementById('previewVideo').srcObject = mediaStream;
     } catch (err) {
-      alert("No se pudo acceder a la cámara o micrófono. Verifica los permisos en tu navegador.");
+      alert("Could not access the camera or microphone. Please check your browser permissions.");
       return;
     }
 
@@ -680,9 +680,9 @@
     const list = document.getElementById('reviewList');
     list.innerHTML = responses.map((r, i) => `
       <div class="q-review">
-        <div><span class="pill-tag">Pregunta ${i+1}</span> <strong>${r.competency}</strong> — Puntaje: <strong>${r.score}%</strong></div>
+        <div><span class="pill-tag">Question ${i+1}</span> <strong>${r.competency}</strong> — Score: <strong>${r.score}%</strong></div>
         <div style="font-size:0.88rem; color:var(--primary); margin:4px 0;">${r.question}</div>
-        <div style="font-size:0.82rem; color:var(--muted);"><em>Transcripción:</em> "${r.transcript}"</div>
+        <div style="font-size:0.82rem; color:var(--muted);"><em>Transcript:</em> "${r.transcript}"</div>
         <div style="font-size:0.8rem; color:var(--accent-hover); margin-top:2px;">${r.feedback} (${(r.blob.size / (1024*1024)).toFixed(2)} MB)</div>
       </div>
     `).join('');
@@ -700,7 +700,7 @@
   // ENVÍO SECUENCIAL (1 VIDEO POR PETICIÓN + REPORTE FINAL)
   async function submitSequential() {
     if (!ENDPOINT_URL) {
-      alert("No hay un parámetro ?endpoint=... configurado en la URL. Agrega ?endpoint=TU_URL_APPS_SCRIPT para guardar en Google Sheets y Drive.");
+      alert("No ?endpoint=... parameter is configured in the URL. Add ?endpoint=YOUR_APPS_SCRIPT_URL to save to Google Sheets and Drive.");
       return;
     }
 
@@ -724,7 +724,7 @@
 
     try {
       for (let i = 0; i < responses.length; i++) {
-        progDet.textContent = `Subiendo video ${i + 1} de ${responses.length} a Google Drive...`;
+        progDet.textContent = `Uploading video ${i + 1} of ${responses.length} to Google Drive...`;
         progBar.style.width = `${Math.round(((i) / totalSteps) * 100)}%`;
 
         const base64Data = await blobToBase64(responses[i].blob);
@@ -745,11 +745,11 @@
         if (data.status === 'ok' && data.url) {
           videoLinks.push(`P${i+1}: ${data.url}`);
         } else {
-          throw new Error(data.message || `Error al subir video ${i+1}`);
+          throw new Error(data.message || `Error uploading video ${i+1}`);
         }
       }
 
-      progDet.textContent = "Registrando calificaciones y transcripciones en Google Sheets...";
+      progDet.textContent = "Saving scores and transcripts to Google Sheets...";
       progBar.style.width = "90%";
 
       const avgInt = Math.round(responses.reduce((acc, r) => acc + r.score, 0) / responses.length);
@@ -779,14 +779,14 @@
       if (finalData.status === 'ok') {
         progBar.style.width = "100%";
         progDet.style.color = "var(--success)";
-        progDet.textContent = "✅ ¡Entrevista enviada y registrada con éxito! Ya puedes cerrar esta ventana.";
-        btn.textContent = "✔ Enviado";
+        progDet.textContent = "✅ Interview submitted and recorded successfully! You can now close this window.";
+        btn.textContent = "✔ Submitted";
       } else {
-        throw new Error(finalData.message || "Error al guardar el reporte en Sheets.");
+        throw new Error(finalData.message || "Error saving the report to Sheets.");
       }
     } catch (err) {
       progDet.style.color = "var(--danger)";
-      progDet.textContent = "❌ Error en el envío: " + err.message + ". Puedes volver a intentarlo.";
+      progDet.textContent = "❌ Submission error: " + err.message + ". You can try again.";
       btn.disabled = false;
     }
   }

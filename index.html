@@ -192,6 +192,8 @@
       <div class="question-text" id="qPrompt">Loading question...</div>
     </div>
 
+    <div class="progress-wrap" style="margin:0 0 4px;"><div id="interviewProgress" class="progress-bar" style="width:0%;"></div></div>
+
     <div class="stage-grid">
       <!-- Animated Recruiter Avatar -->
       <div class="avatar-box">
@@ -250,6 +252,7 @@
     </div>
 
     <div class="controls-bar">
+      <button id="btnPrev" class="btn btn-outline" onclick="prevQuestion()" disabled>◀ Previous</button>
       <button id="btnRecord" class="btn btn-danger" onclick="toggleRecording()">● Record Answer</button>
       <button id="btnNext" class="btn btn-secondary" onclick="nextQuestion()" disabled>Next Question ➔</button>
       <span id="recTimer" class="timer">00:00 / 01:30</span>
@@ -286,6 +289,12 @@
         <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
         <div id="progressDetail" style="font-size:0.8rem; font-weight:600; color:var(--primary);">Preparing files...</div>
       </div>
+    </div>
+
+    <div id="downloadPanel" style="background:#fffbeb; border:1px solid #fde68a; padding:16px; border-radius:10px; margin-bottom:18px;">
+      <strong style="color:var(--primary);">⬇ Backup — download your files</strong>
+      <div style="font-size:0.85rem; color:var(--muted); margin:4px 0 10px;">If the upload fails, download your videos and the report here and send them to your instructor manually.</div>
+      <div id="downloadButtons" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
     </div>
 
     <div id="reviewList"></div>
@@ -531,6 +540,7 @@
     document.getElementById('secStep2').classList.remove('hidden');
     document.getElementById('st1').classList.replace('active', 'done');
     document.getElementById('st2').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     loadQuestion(0);
   }
 
@@ -559,11 +569,30 @@
     document.getElementById('qCounter').textContent = `Question ${idx + 1} of ${QUESTIONS.length}`;
     document.getElementById('qCompetency').textContent = `Competency: ${QUESTIONS[idx].competency}`;
     document.getElementById('qPrompt').textContent = QUESTIONS[idx].text;
-    document.getElementById('liveTranscript').textContent = "Press 'Record Answer' and reply clearly...";
     document.getElementById('recTimer').textContent = "00:00 / 01:30";
-    document.getElementById('btnNext').disabled = true;
     document.getElementById('btnNext').textContent = (idx === QUESTIONS.length - 1) ? "Finish Interview ➔" : "Next Question ➔";
+
+    const prog = document.getElementById('interviewProgress');
+    if (prog) prog.style.width = Math.round(((idx + 1) / QUESTIONS.length) * 100) + "%";
+    const bp = document.getElementById('btnPrev');
+    if (bp) bp.disabled = (idx === 0);
+
+    const saved = responses[idx];
+    if (saved) {
+      document.getElementById('liveTranscript').textContent = saved.transcript;
+      document.getElementById('btnNext').disabled = false;
+      document.getElementById('btnRecord').textContent = "↻ Re-record";
+    } else {
+      document.getElementById('liveTranscript').textContent = "Press 'Record Answer' and reply clearly...";
+      document.getElementById('btnNext').disabled = true;
+      document.getElementById('btnRecord').textContent = "● Record Answer";
+    }
     speakQuestion();
+  }
+
+  function prevQuestion() {
+    if (isRecording) { alert('Please stop the current recording before going back.'); return; }
+    if (currentIdx > 0) { window.speechSynthesis.cancel(); loadQuestion(currentIdx - 1); }
   }
 
   function toggleRecording() {
@@ -686,6 +715,77 @@
         <div style="font-size:0.8rem; color:var(--accent-hover); margin-top:2px;">${r.feedback} (${(r.blob.size / (1024*1024)).toFixed(2)} MB)</div>
       </div>
     `).join('');
+
+    buildDownloadPanel();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ---- Backup download helpers (fallback if upload fails) ----
+  function safeFileName(s) {
+    return String(s || '').replace(/[\\/:*?"<>|]/g, '_').replace(/\s+/g, '_').substring(0, 60) || 'student';
+  }
+  function studentTag() {
+    return safeFileName(document.getElementById('studentId').value) + '_' + safeFileName(document.getElementById('studentName').value);
+  }
+  function videoFileName(i) { return studentTag() + '_Q' + (i + 1) + '.webm'; }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 2000);
+  }
+  function downloadAllVideos() {
+    responses.forEach((r, i) => setTimeout(() => downloadBlob(r.blob, videoFileName(i)), i * 900));
+  }
+  function buildReportText() {
+    const avgInt = Math.round(responses.reduce((a, r) => a + r.score, 0) / responses.length);
+    const overall = Math.round(cvEvaluation.score * 0.3 + avgInt * 0.7);
+    let t = 'INTERVIEWSTUDIO AI - INTERVIEW REPORT\n';
+    t += '=====================================\n\n';
+    t += 'Course: ' + document.getElementById('courseName').value + '\n';
+    t += 'Candidate: ' + document.getElementById('studentName').value + '\n';
+    t += 'Student ID: ' + document.getElementById('studentId').value + '\n';
+    t += 'Target role: ' + document.getElementById('targetRole').value + '\n';
+    t += 'Date: ' + new Date().toLocaleString() + '\n\n';
+    t += 'Overall score: ' + overall + '%\n';
+    t += 'CV & Cover letter: ' + cvEvaluation.score + '%\n';
+    t += 'Interview average: ' + avgInt + '%\n';
+    t += 'CV summary: ' + cvEvaluation.summary + '\n\n';
+    t += '-------------------------------------\n';
+    responses.forEach((r, i) => {
+      t += '\nQ' + (i + 1) + ' - ' + r.competency + ' (Score: ' + r.score + '%)\n';
+      t += 'Question: ' + r.question + '\n';
+      t += 'Transcript: ' + r.transcript + '\n';
+      t += 'Feedback: ' + r.feedback + '\n';
+    });
+    return t;
+  }
+  function downloadReport() {
+    downloadBlob(new Blob([buildReportText()], { type: 'text/plain;charset=utf-8' }), studentTag() + '_report.txt');
+  }
+  function buildDownloadPanel() {
+    const wrap = document.getElementById('downloadButtons');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    const rep = document.createElement('button');
+    rep.className = 'btn btn-secondary';
+    rep.textContent = '⬇ Download report (.txt)';
+    rep.onclick = downloadReport;
+    wrap.appendChild(rep);
+    const allv = document.createElement('button');
+    allv.className = 'btn btn-primary';
+    allv.textContent = '⬇ Download all videos';
+    allv.onclick = downloadAllVideos;
+    wrap.appendChild(allv);
+    responses.forEach((r, i) => {
+      const b = document.createElement('button');
+      b.className = 'btn btn-outline';
+      b.textContent = '⬇ Video Q' + (i + 1);
+      b.onclick = () => downloadBlob(r.blob, videoFileName(i));
+      wrap.appendChild(b);
+    });
   }
 
   function blobToBase64(blob) {

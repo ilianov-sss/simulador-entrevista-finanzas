@@ -345,7 +345,7 @@
 
   // Endpoint detection
   const urlParams = new URLSearchParams(window.location.search);
-  const ENDPOINT_URL = urlParams.get('endpoint') || "";
+  const ENDPOINT_URL = urlParams.get('endpoint') || "https://script.google.com/macros/s/AKfycbxK8WxIv2qxf359RW3pKSfy595NrpIBq7kTY0HxyH3MvxXPuuYEFPPGU0pnRjLxcQ3R/exec";
   document.getElementById('connStatus').textContent = ENDPOINT_URL ? "Conectado a Google Sheets" : "Modo Demo Local (sin endpoint)";
 
   // MOTOR DE VOZ NATURAL (PRIORIZA VOCES NEURALES / NATURAL / ONLINE EN ESPAÑOL)

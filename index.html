@@ -175,9 +175,11 @@
       </div>
     </div>
 
-    <div style="display: flex; justify-content: flex-end;">
-      <button class="btn btn-primary" onclick="startInterviewSetup()">Start Interview with Camera & Microphone ➔</button>
+    <div style="display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <div style="font-size:0.8rem; color:var(--muted); margin-right:auto;">Tip: open this page directly in Chrome, Edge or Safari (not inside WhatsApp, Gmail or Classroom), and allow camera &amp; microphone when asked.</div>
+      <button id="btnStart" class="btn btn-primary" onclick="startInterviewSetup()">Start Interview with Camera & Microphone ➔</button>
     </div>
+    <div id="mediaError" class="hidden" style="background:#fef2f2; border:1px solid #fecaca; color:#991b1b; padding:12px 14px; border-radius:8px; margin-top:12px; font-size:0.9rem; line-height:1.45;"></div>
   </div>
 
   <!-- STEP 2: INTERVIEW STAGE -->
@@ -510,6 +512,23 @@
     return { score, summary };
   }
 
+  function mediaErrorMessage(err) {
+    const n = err && err.name;
+    if (n === 'NotAllowedError' || n === 'SecurityError')
+      return "Camera/microphone permission is blocked. Tap the padlock or camera icon next to the address bar, set Camera and Microphone to \"Allow\", then reload the page and try again.";
+    if (n === 'NotFoundError' || n === 'OverconstrainedError' || n === 'DevicesNotFoundError')
+      return "No camera or microphone was detected on this device. Use a phone or laptop that has them (or connect one) and try again.";
+    if (n === 'NotReadableError' || n === 'TrackStartError')
+      return "Your camera or microphone is being used by another app. Close Zoom, Meet, Teams or any other tab/app using it, then reload and try again.";
+    return "Could not access the camera or microphone. Open this page directly in Chrome, Edge or Safari (not inside another app), allow the permissions, and reload. [" + (n || 'unknown error') + "]";
+  }
+  function showMediaError(msg) {
+    const box = document.getElementById('mediaError');
+    if (box) { box.textContent = msg; box.classList.remove('hidden'); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    const b = document.getElementById('btnStart');
+    if (b) b.textContent = 'Try again ➔';
+  }
+
   async function startInterviewSetup() {
     const name = document.getElementById('studentName').value.trim();
     const id = document.getElementById('studentId').value.trim();
@@ -523,16 +542,25 @@
 
     cvEvaluation = evaluateCVAndLetter(cv, letter);
 
+    document.getElementById('mediaError').classList.add('hidden');
+    if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      showMediaError("This browser can't open the camera here. Open the page directly in Chrome, Edge or Safari (NOT inside another app such as WhatsApp, Gmail or Classroom), using the https:// link, then try again.");
+      return;
+    }
     try {
       mediaStream = await navigator.mediaDevices.getUserMedia({
         video: { width: { ideal: 640 }, height: { ideal: 360 }, frameRate: { ideal: 20 } },
         audio: true
       });
-      document.getElementById('previewVideo').srcObject = mediaStream;
-    } catch (err) {
-      alert("Could not access the camera or microphone. Please check your browser permissions.");
-      return;
+    } catch (err1) {
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      } catch (err) {
+        showMediaError(mediaErrorMessage(err));
+        return;
+      }
     }
+    document.getElementById('previewVideo').srcObject = mediaStream;
 
     populateNaturalVoices();
     setupSpeechRecognition();
